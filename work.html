@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Our Work &amp; Multiple Websites Showcase — Alkos Media</title>
+  <meta name="description" content="Explore Alkos Media's portrait multi-website showcases across real estate, e-commerce, hospitality, clinics, and B2B SaaS." />
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body data-page="work">
+  <div id="site-header"></div>
+
+  <section class="page-hero">
+    <div class="container page-hero-grid">
+      <div>
+        <span class="eyebrow">PORTFOLIO · MULTIPLE WEBSITES SHOWCASE</span>
+        <h1 class="serif" style="font-size:clamp(36px,4.4vw,52px);line-height:1.1;margin:12px 0 16px;">Real Solutions. Modern Brands.</h1>
+        <p style="font-size:16px;color:var(--muted);line-height:1.65;margin-bottom:24px;">
+          Every showcase below brings together multiple custom-crafted websites across a single industry vertical — proving visual craft, responsive precision, and conversion performance.
+        </p>
+        <a href="contact.html" class="btn btn-primary">Start Your Website Project →</a>
+      </div>
+      <div class="page-hero-cover">
+        <img src="assets/images/service-web-design.jpg" alt="Custom Website Craftsmanship" />
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div id="work-detailed-list" style="display:flex;flex-direction:column;gap:36px;"></div>
+    </div>
+  </section>
+
+  <div id="site-footer"></div>
+
+  <script>window.ALKOS_MANUAL_INIT = true;</script>
+  <script src="assets/js/cms.js"></script>
+  <script>
+    (async function () {
+      const data = await window.AlkosCMS.initShared();
+      const m = p => window.AlkosCMS.resolveMedia(p, data.uploads);
+      const items = (data.portfolio && data.portfolio.items) || [];
+      document.getElementById('work-detailed-list').innerHTML = items.map((item, idx) => `
+        <article id="${item.id}" class="split-feature-card" style="grid-template-columns:${idx % 2 === 0 ? '0.85fr 1.15fr' : '1.15fr 0.85fr'};">
+          ${idx % 2 === 0 ? `
+            <div style="background:#EFE8E0;display:flex;align-items:center;justify-content:center;">
+              <img src="${m(item.image)}" alt="${item.title}" style="width:100%;height:100%;object-fit:cover;max-height:560px;" />
+            </div>
+          ` : ''}
+          <div class="split-feature-body">
+            <span class="eyebrow">${item.category}</span>
+            <h2 class="serif" style="font-size:34px;margin:10px 0 8px;">${item.title}</h2>
+            <p style="font-size:14px;font-weight:600;color:var(--accent);margin-bottom:14px;">${item.subtitle}</p>
+            <p style="color:var(--muted);font-size:15px;line-height:1.65;margin-bottom:20px;">${item.summary}</p>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px;">
+              ${(item.websitesIncluded || []).map(w => `<span style="background:var(--bg);border:1px solid var(--border);padding:7px 14px;border-radius:999px;font-size:12px;font-weight:600;">${w}</span>`).join('')}
+            </div>
+            <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;padding-top:18px;border-top:1px solid var(--border);">
+              <strong style="color:var(--accent);font-size:15px;">${item.metrics}</strong>
+              <a href="contact.html" class="btn btn-primary">Build a Similar Site →</a>
+            </div>
+          </div>
+          ${idx % 2 !== 0 ? `
+            <div style="background:#EFE8E0;display:flex;align-items:center;justify-content:center;">
+              <img src="${m(item.image)}" alt="${item.title}" style="width:100%;height:100%;object-fit:cover;max-height:560px;" />
+            </div>
+          ` : ''}
+        </article>
+      `).join('');
+    })();
+  </script>
+</body>
+</html>
+

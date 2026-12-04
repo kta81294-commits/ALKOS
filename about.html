@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About Alkos Media — Digital Studio &amp; Marketing</title>
+  <meta name="description" content="Meet Alkos Media: strategy, editorial web design, search marketing, and AI automation built for measurable client growth." />
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body data-page="about">
+  <div id="site-header"></div>
+
+  <section class="page-hero">
+    <div class="container page-hero-grid">
+      <div>
+        <span class="eyebrow">ABOUT ALKOS MEDIA</span>
+        <h1 class="serif" style="font-size:clamp(36px,4.4vw,52px);line-height:1.1;margin:12px 0 16px;">Strategy, Design &amp; Technology Under One Roof.</h1>
+        <p style="font-size:16px;color:var(--muted);line-height:1.65;margin-bottom:24px;">
+          We founded Alkos Media to bridge the gap between aesthetic web craftsmanship and measurable performance marketing. Pretty websites without traffic don’t grow a business — and ad traffic sent to weak pages wastes budget.
+        </p>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;">
+          <a href="work.html" class="btn btn-primary">View Our Websites →</a>
+          <a href="contact.html" class="btn btn-outline">Meet With Our Team</a>
+        </div>
+      </div>
+      <div class="page-hero-cover">
+        <img src="assets/images/photo-hero.jpg" alt="Alkos Media Studio Workspace" />
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="grid-3">
+        <div class="process-step-card">
+          <div class="step-badge">01</div>
+          <h3>Editorial Web Craft</h3>
+          <p>Clean, solid, timeless visual hierarchy paired with fast code and mobile-first ergonomics.</p>
+        </div>
+        <div class="process-step-card">
+          <div class="step-badge">02</div>
+          <h3>Search &amp; Paid Precision</h3>
+          <p>Technical SEO, Google Business Profile mastery, and conversion-tracked Google &amp; Meta campaigns.</p>
+        </div>
+        <div class="process-step-card">
+          <div class="step-badge">03</div>
+          <h3>Effortless Client Control</h3>
+          <p>Every website ships with GitHub + Netlify CMS editing so your team can update images and copy anytime.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-sm">
+    <div class="container">
+      <div class="spotlight-card">
+        <div class="spotlight-media">
+          <img src="assets/images/photo-city.jpg" alt="Global and Local Studio Reach" />
+        </div>
+        <div class="spotlight-body">
+          <div class="spotlight-eyebrow">LOCAL TRUST · GLOBAL REACH</div>
+          <h2 class="spotlight-title">Connect With Us on Instagram &amp; Google Maps</h2>
+          <p class="spotlight-desc">Explore our latest launches on Instagram or view our verified Google Maps listing to schedule an audit or consultation.</p>
+          <div style="display:flex;gap:12px;flex-wrap:wrap;">
+            <a id="about-ig" href="https://www.instagram.com/si_alkos/?utm_source=ig_web_button_share_sheet" target="_blank" rel="noopener" class="btn btn-white">Instagram @si_alkos ↗</a>
+            <a id="about-maps" href="https://share.google/aMUjiqrNWz5WRAyjz" target="_blank" rel="noopener" class="btn btn-outline-light">Google Maps ↗</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div id="site-footer"></div>
+
+  <script>window.ALKOS_MANUAL_INIT = true;</script>
+  <script src="assets/js/cms.js"></script>
+  <script>
+    (async function () {
+      const data = await window.AlkosCMS.initShared();
+      document.getElementById('about-ig').href = data.site.contact.instagramUrl;
+      document.getElementById('about-maps').href = data.site.contact.googleMapsUrl;
+    })();
+  </script>
+</body>
+</html>
+

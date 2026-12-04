@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact &amp; Free Website Audit — Alkos Media</title>
+  <meta name="description" content="Request a free website and SEO audit from Alkos Media, follow @si_alkos on Instagram, or find us on Google Maps." />
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body data-page="contact">
+  <div id="site-header"></div>
+
+  <section class="page-hero">
+    <div class="container page-hero-grid">
+      <div>
+        <span class="eyebrow">GET IN TOUCH</span>
+        <h1 class="serif" style="font-size:clamp(36px,4.4vw,52px);line-height:1.1;margin:12px 0 16px;">Ready to Grow Your Business?</h1>
+        <p style="font-size:16px;color:var(--muted);line-height:1.65;margin-bottom:24px;">
+          Request your complimentary Website, SEO &amp; Conversion Audit below — or reach us directly on Instagram and Google Maps.
+        </p>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;">
+          <a id="c-ig-btn" href="https://www.instagram.com/si_alkos/?utm_source=ig_web_button_share_sheet" target="_blank" rel="noopener" class="btn btn-primary">Instagram @si_alkos ↗</a>
+          <a id="c-maps-btn" href="https://share.google/aMUjiqrNWz5WRAyjz" target="_blank" rel="noopener" class="btn btn-outline">Find Us on Google Maps ↗</a>
+        </div>
+      </div>
+      <div class="page-hero-cover">
+        <img src="assets/images/spotlight-audit.png" alt="Request a Free Website and SEO Audit" />
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="faq-layout" style="grid-template-columns:1.25fr 0.75fr;">
+        <form class="audit-form-box" style="margin:0;max-width:100%;" name="alkos-contact-audit" method="POST" data-netlify="true">
+          <input type="hidden" name="form-name" value="alkos-contact-audit" />
+          <h2 class="serif" style="font-size:28px;margin-bottom:8px;">Request Your Free Audit</h2>
+          <p style="color:var(--muted);font-size:14px;margin-bottom:22px;">Tell us about your website and goals. We’ll respond within 1 business day.</p>
+          <div class="form-grid-2">
+            <div class="form-field"><label>Name</label><input type="text" name="name" required placeholder="Your full name" /></div>
+            <div class="form-field"><label>Email</label><input type="email" name="email" required placeholder="you@company.com" /></div>
+            <div class="form-field"><label>Phone / WhatsApp (Optional)</label><input type="text" name="phone" placeholder="+1 ..." /></div>
+            <div class="form-field"><label>Business Name (Optional)</label><input type="text" name="business" placeholder="Brand or company" /></div>
+            <div class="form-field">
+              <label>Service Required</label>
+              <select name="service">
+                <option>Website Design &amp; Development</option>
+                <option>Digital Marketing</option>
+                <option>Search Engine Optimization (SEO)</option>
+                <option>Google Business Profile Optimization</option>
+                <option>Google Ads</option>
+                <option>Meta Ads</option>
+                <option>Social Media Management</option>
+                <option>Branding &amp; Graphic Design</option>
+                <option>AI Chatbots &amp; WhatsApp Automation</option>
+                <option>Lead Generation Systems</option>
+                <option>Email Marketing &amp; Automation</option>
+                <option>Landing Pages</option>
+                <option>Website Maintenance &amp; Analytics</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label>Estimated Budget (Optional)</label>
+              <select name="budget">
+                <option>Exploring Options</option>
+                <option>$1,000 – $2,500</option>
+                <option>$2,500 – $5,000</option>
+                <option>$5,000+</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-field"><label>Project Details &amp; Website URL</label><textarea name="details" placeholder="Share your website URL and what you’d like to improve..."></textarea></div>
+          <button type="submit" class="btn btn-primary" style="width:100%;">Send Free Audit Request →</button>
+        </form>
+
+        <div style="display:flex;flex-direction:column;gap:20px;">
+          <div class="connect-card">
+            <span class="eyebrow">DIRECT CHANNELS</span>
+            <h3 class="serif" style="font-size:24px;">Alkos Media Studio</h3>
+            <p id="c-email" style="font-size:15px;font-weight:600;">hello@alkosmedia.com</p>
+            <p id="c-loc" style="font-size:14px;color:var(--muted);">Global Digital Studio · Serving Local &amp; International Brands</p>
+            <div class="maps-visual-card">
+              <img src="assets/images/service-global-network.jpg" alt="Google Maps Presence" />
+              <span class="maps-pin-badge">Alkos Media · Google Maps ↗</span>
+            </div>
+            <a id="c-maps-card" href="https://share.google/aMUjiqrNWz5WRAyjz" target="_blank" rel="noopener" class="btn btn-dark">Open Google Maps Listing ↗</a>
+            <a id="c-ig-card" href="https://www.instagram.com/si_alkos/?utm_source=ig_web_button_share_sheet" target="_blank" rel="noopener" class="btn btn-outline">Message @si_alkos on Instagram ↗</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div id="site-footer"></div>
+
+  <script>window.ALKOS_MANUAL_INIT = true;</script>
+  <script src="assets/js/cms.js"></script>
+  <script>
+    (async function () {
+      const data = await window.AlkosCMS.initShared();
+      const c = data.site.contact;
+      document.getElementById('c-email').textContent = c.email;
+      document.getElementById('c-loc').textContent = c.locationLabel;
+      ['c-ig-btn', 'c-ig-card'].forEach(id => document.getElementById(id).href = c.instagramUrl);
+      ['c-maps-btn', 'c-maps-card'].forEach(id => document.getElementById(id).href = c.googleMapsUrl);
+    })();
+  </script>
+</body>
+</html>
+

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Our Process — Alkos Media</title>
+  <meta name="description" content="How Alkos Media takes projects from Discovery and Strategy to Launch & Long-Term Growth." />
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body data-page="process">
+  <div id="site-header"></div>
+
+  <section class="page-hero">
+    <div class="container page-hero-grid">
+      <div>
+        <span class="eyebrow">HOW WE WORK</span>
+        <h1 class="serif" style="font-size:clamp(36px,4.4vw,52px);line-height:1.1;margin:12px 0 16px;">A Simple, Strategic Process.</h1>
+        <p style="font-size:16px;color:var(--muted);line-height:1.65;margin-bottom:24px;">
+          We keep things clear, collaborative, and focused on real business outcomes — eliminating guesswork at every stage from discovery to ongoing scale.
+        </p>
+        <a href="contact.html" class="btn btn-primary">Book a Discovery Call →</a>
+      </div>
+      <div class="page-hero-cover">
+        <img src="assets/images/spotlight-audit.png" alt="Alkos Media 4-Step Strategic Process" />
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div id="process-detailed-grid" class="grid-2"></div>
+    </div>
+  </section>
+
+  <section class="section-sm">
+    <div class="container">
+      <div class="spotlight-card">
+        <div class="spotlight-media">
+          <img src="assets/images/service-lead-generation.png" alt="Transparent Reporting & Lead Attribution" />
+        </div>
+        <div class="spotlight-body">
+          <div class="spotlight-eyebrow">BUILT FOR CLARITY</div>
+          <h2 class="spotlight-title">Zero Black Boxes. Full Ownership.</h2>
+          <p class="spotlight-desc">You own your domain, website codebase, ad accounts, analytics properties, and CMS access from day one — with clean GitHub + Netlify deployment so you can update content anytime.</p>
+          <div><a href="contact.html" class="btn btn-white">Request a Free Audit →</a></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div id="site-footer"></div>
+
+  <script>window.ALKOS_MANUAL_INIT = true;</script>
+  <script src="assets/js/cms.js"></script>
+  <script>
+    (async function () {
+      const data = await window.AlkosCMS.initShared();
+      const steps = data.site.process.steps || [];
+      const extras = [
+        'Stakeholder interviews, competitor & SEO audit, conversion funnel review, and technical architecture plan.',
+        'Information architecture, wireframes, keyword mapping, ad budget allocation, and CRM/WhatsApp automation design.',
+        'Bespoke visual UI, clean responsive code, Decap CMS integration, creative production, and full conversion tracking.',
+        'Production launch on Netlify/CDN, speed verification, A/B testing, and monthly growth optimization.'
+      ];
+      document.getElementById('process-detailed-grid').innerHTML = steps.map((st, idx) => `
+        <div class="process-step-card" style="padding:32px;">
+          <div class="step-badge" style="width:38px;height:38px;font-size:15px;">0${st.number}</div>
+          <h2 class="serif" style="font-size:26px;margin-bottom:10px;">${st.title}</h2>
+          <p style="font-size:15px;margin-bottom:12px;">${st.description}</p>
+          <p style="font-size:13px;color:var(--accent);font-weight:600;">Deliverables: ${extras[idx] || ''}</p>
+        </div>
+      `).join('');
+    })();
+  </script>
+</body>
+</html>
+
