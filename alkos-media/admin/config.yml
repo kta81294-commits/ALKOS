@@ -1,0 +1,174 @@
+backend:
+  name: git-gateway
+  branch: main
+
+# Uncomment below if deploying via direct GitHub OAuth instead of Netlify Git Gateway:
+# backend:
+#   name: github
+#   repo: YOUR_GITHUB_USERNAME/alkos-media
+#   branch: main
+
+media_folder: "assets/uploads"
+public_folder: "assets/uploads"
+site_url: "/"
+display_url: "/"
+
+collections:
+  - name: "site_settings"
+    label: "Site Settings & Home Page"
+    delete: false
+    files:
+      - name: "site"
+        label: "Global Settings, Hero & Sections"
+        file: "content/site.json"
+        format: "json"
+        fields:
+          - { label: "Brand Name", name: "brandName", widget: "string" }
+          - { label: "Brand Short Mark", name: "brandShort", widget: "string" }
+          - { label: "Brand Tagline", name: "brandTagline", widget: "string" }
+          - label: "Top Announcement Bar"
+            name: "announcement"
+            widget: "object"
+            fields:
+              - { label: "Text", name: "text", widget: "string" }
+              - { label: "CTA Label", name: "ctaLabel", widget: "string" }
+              - { label: "CTA URL", name: "ctaUrl", widget: "string" }
+          - label: "Hero Section"
+            name: "hero"
+            widget: "object"
+            fields:
+              - { label: "Eyebrow", name: "eyebrow", widget: "string" }
+              - { label: "Headline", name: "title", widget: "string" }
+              - { label: "Subtitle", name: "subtitle", widget: "text" }
+              - { label: "Hero Background Image", name: "image", widget: "image" }
+              - { label: "Image Alt Text", name: "imageAlt", widget: "string" }
+              - { label: "Primary Button Label", name: "primaryCtaLabel", widget: "string" }
+              - { label: "Primary Button URL", name: "primaryCtaUrl", widget: "string" }
+              - { label: "Secondary Button Label", name: "secondaryCtaLabel", widget: "string" }
+              - { label: "Secondary Button URL", name: "secondaryCtaUrl", widget: "string" }
+              - label: "Floating Stats Bar (4 Columns)"
+                name: "stats"
+                widget: "list"
+                fields:
+                  - { label: "Value", name: "value", widget: "string" }
+                  - { label: "Label", name: "label", widget: "string" }
+          - label: "Spotlight Banner"
+            name: "spotlight"
+            widget: "object"
+            fields:
+              - { label: "Eyebrow", name: "eyebrow", widget: "string" }
+              - { label: "Title", name: "title", widget: "string" }
+              - { label: "Description", name: "description", widget: "text" }
+              - { label: "Highlight Badge", name: "badge", widget: "string" }
+              - { label: "Button Label", name: "ctaLabel", widget: "string" }
+              - { label: "Button URL", name: "ctaUrl", widget: "string" }
+              - { label: "Image", name: "image", widget: "image" }
+              - { label: "Image Alt Text", name: "imageAlt", widget: "string" }
+          - label: "Audit Feature Split"
+            name: "auditBanner"
+            widget: "object"
+            fields:
+              - { label: "Eyebrow", name: "eyebrow", widget: "string" }
+              - { label: "Title", name: "title", widget: "string" }
+              - { label: "Description", name: "description", widget: "text" }
+              - { label: "Button Label", name: "ctaLabel", widget: "string" }
+              - { label: "Button URL", name: "ctaUrl", widget: "string" }
+              - { label: "Image", name: "image", widget: "image" }
+              - { label: "Image Alt Text", name: "imageAlt", widget: "string" }
+          - label: "Contact, Instagram & Google Maps"
+            name: "contact"
+            widget: "object"
+            fields:
+              - { label: "Contact Email", name: "email", widget: "string" }
+              - { label: "Phone / WhatsApp Display", name: "phoneDisplay", widget: "string" }
+              - { label: "Location Label", name: "locationLabel", widget: "string" }
+              - { label: "Instagram Handle", name: "instagramHandle", widget: "string" }
+              - { label: "Instagram URL", name: "instagramUrl", widget: "string" }
+              - { label: "Google Maps Link", name: "googleMapsUrl", widget: "string" }
+              - { label: "Footer Description", name: "footerAbout", widget: "text" }
+
+      - name: "services"
+        label: "Services Catalog & Covers"
+        file: "content/services.json"
+        format: "json"
+        fields:
+          - label: "Services"
+            name: "services"
+            widget: "list"
+            summary: "{{fields.title}} ({{fields.category}})"
+            fields:
+              - { label: "Slug (filename)", name: "slug", widget: "string" }
+              - { label: "Service Title", name: "title", widget: "string" }
+              - { label: "Category", name: "category", widget: "select", options: ["Web & Design", "Search & Marketing", "Paid Acquisition", "Automation & Systems"] }
+              - { label: "Featured on Home Top Row", name: "featured", widget: "boolean", default: false }
+              - { label: "Badge", name: "badge", widget: "string" }
+              - { label: "Short Card Description", name: "shortDesc", widget: "text" }
+              - { label: "Cover Image", name: "coverImage", widget: "image" }
+              - { label: "Service Page Headline", name: "heroHeadline", widget: "string" }
+              - { label: "Service Page Subheadline", name: "heroSubheadline", widget: "text" }
+              - label: "Key Outcomes"
+                name: "outcomes"
+                widget: "list"
+                fields:
+                  - { label: "Metric", name: "metric", widget: "string" }
+                  - { label: "Label", name: "label", widget: "string" }
+              - label: "Deliverables"
+                name: "deliverables"
+                widget: "list"
+                fields:
+                  - { label: "Title", name: "title", widget: "string" }
+                  - { label: "Description", name: "desc", widget: "text" }
+
+      - name: "portfolio"
+        label: "Multiple Websites Portfolio Showcase"
+        file: "content/portfolio.json"
+        format: "json"
+        fields:
+          - { label: "Eyebrow", name: "eyebrow", widget: "string" }
+          - { label: "Section Title", name: "title", widget: "string" }
+          - { label: "Section Subtitle", name: "subtitle", widget: "text" }
+          - label: "Portfolio Showcases"
+            name: "items"
+            widget: "list"
+            summary: "{{fields.title}}"
+            fields:
+              - { label: "ID", name: "id", widget: "string" }
+              - { label: "Title", name: "title", widget: "string" }
+              - { label: "Websites Subtitle", name: "subtitle", widget: "string" }
+              - { label: "Category", name: "category", widget: "string" }
+              - { label: "Portrait Showcase Image", name: "image", widget: "image" }
+              - { label: "Outcome Metric", name: "metrics", widget: "string" }
+              - { label: "Summary", name: "summary", widget: "text" }
+
+      - name: "testimonials"
+        label: "Client Testimonials & Reviews"
+        file: "content/testimonials.json"
+        format: "json"
+        fields:
+          - label: "Summary Block"
+            name: "summaryCard"
+            widget: "object"
+            fields:
+              - { label: "Headline Metric", name: "headline", widget: "string" }
+              - { label: "Caption", name: "caption", widget: "text" }
+          - label: "Reviews"
+            name: "items"
+            widget: "list"
+            fields:
+              - { label: "Quote", name: "quote", widget: "text" }
+              - { label: "Author", name: "author", widget: "string" }
+              - { label: "Source", name: "source", widget: "string" }
+
+      - name: "faq"
+        label: "Frequently Asked Questions"
+        file: "content/faq.json"
+        format: "json"
+        fields:
+          - { label: "Eyebrow", name: "eyebrow", widget: "string" }
+          - { label: "Section Title", name: "title", widget: "string" }
+          - label: "Questions"
+            name: "items"
+            widget: "list"
+            fields:
+              - { label: "Question", name: "question", widget: "string" }
+              - { label: "Answer", name: "answer", widget: "text" }

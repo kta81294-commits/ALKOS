@@ -1,0 +1,563 @@
+{
+  "services": [
+    {
+      "slug": "website-design",
+      "title": "Website Design & Development",
+      "category": "Web & Design",
+      "featured": true,
+      "badge": "Flagship",
+      "shortDesc": "Fast, responsive websites built around your brand and designed to turn visitors into enquiries.",
+      "coverImage": "assets/images/photo-web-ui.jpg",
+      "heroHeadline": "Bespoke Websites Engineered to Convert.",
+      "heroSubheadline": "We design and build fast, editorial-grade websites tailored to your brand authority, mobile usability, and search performance.",
+      "outcomes": [
+        {
+          "metric": "< 1.2s",
+          "label": "Target Core Web Vitals load speed"
+        },
+        {
+          "metric": "100%",
+          "label": "Custom responsive UI — zero generic themes"
+        },
+        {
+          "metric": "CMS Ready",
+          "label": "Update copy and images effortlessly"
+        }
+      ],
+      "deliverables": [
+        {
+          "title": "Editorial UX & Brand Architecture",
+          "desc": "Structured page hierarchy, clear messaging, and intentional visual rhythm tailored to your buyers."
+        },
+        {
+          "title": "Mobile-First Front-End Engineering",
+          "desc": "Pixel-accurate execution across desktop, tablet, and smartphone viewports."
+        },
+        {
+          "title": "Technical SEO & Schema Foundation",
+          "desc": "Semantic HTML, clean metadata, Open Graph tags, and fast asset delivery built in from day one."
+        },
+        {
+          "title": "CMS & Lead Capture Integration",
+          "desc": "Direct Netlify CMS editing plus instant form routing to your inbox, CRM, or WhatsApp."
+        }
+      ]
+    },
+    {
+      "slug": "digital-marketing",
+      "title": "Digital Marketing",
+      "category": "Search & Marketing",
+      "featured": true,
+      "badge": "Most Popular",
+      "shortDesc": "Full-funnel strategy uniting SEO, paid search, social campaigns, and analytics for compounding ROI.",
+      "coverImage": "assets/images/photo-laptop-glow.jpg",
+      "heroHeadline": "Integrated Digital Marketing That Drives Real Revenue.",
+      "heroSubheadline": "Stop running disconnected campaigns. We align search visibility, paid acquisition, landing pages, and retention into one measurable growth system.",
+      "outcomes": [
+        {
+          "metric": "3.8x",
+          "label": "Average blended campaign ROAS"
+        },
+        {
+          "metric": "+210%",
+          "label": "Growth in qualified inbound leads"
+        },
+        {
+          "metric": "Weekly",
+          "label": "Transparent KPI & attribution reporting"
+        }
+      ],
+      "deliverables": [
+        {
+          "title": "Multi-Channel Growth Roadmap",
+          "desc": "Channel prioritization across Google Search, Meta Ads, Organic SEO, and Local Maps."
+        },
+        {
+          "title": "Funnel & Conversion Alignment",
+          "desc": "Dedicated offer messaging and high-converting landing pages matched to every ad group."
+        },
+        {
+          "title": "Full-Funnel Analytics & Attribution",
+          "desc": "GA4, Meta Pixel, Google Tag Manager, and call/form conversion tracking configured cleanly."
+        },
+        {
+          "title": "Continuous Creative & Bid Optimization",
+          "desc": "Weekly split tests on headlines, creatives, and audience segments to lower acquisition costs."
+        }
+      ]
+    },
+    {
+      "slug": "seo",
+      "title": "Search Engine Optimization",
+      "category": "Search & Marketing",
+      "featured": true,
+      "badge": "Organic Growth",
+      "shortDesc": "Improve rankings and visibility with technical fixes, quality content, and search-focused structure.",
+      "coverImage": "assets/images/service-seo.jpg",
+      "heroHeadline": "Rank Higher Where Your Buyers Are Searching.",
+      "heroSubheadline": "Long-term organic visibility built on clean technical foundations, high-intent keyword architecture, and authoritative content.",
+      "outcomes": [
+        {
+          "metric": "Top 3",
+          "label": "Focus on high-intent commercial keywords"
+        },
+        {
+          "metric": "95+",
+          "label": "Technical health & Core Web Vitals score"
+        },
+        {
+          "metric": "Compounding",
+          "label": "Traffic that lowers reliance on paid ads"
+        }
+      ],
+      "deliverables": [
+        {
+          "title": "Technical SEO Audit & Remediation",
+          "desc": "Crawlability, canonicals, sitemaps, structured JSON-LD schema, and speed optimization."
+        },
+        {
+          "title": "Search Intent Keyword Architecture",
+          "desc": "Mapping service pages and regional landing pages to high-converting buyer queries."
+        },
+        {
+          "title": "On-Page Copy & Content Optimization",
+          "desc": "Compelling headings, semantic topic coverage, and internal linking hierarchies."
+        },
+        {
+          "title": "Authority & Search Console Tracking",
+          "desc": "Monthly keyword movement, impression share, and organic enquiry attribution."
+        }
+      ]
+    },
+    {
+      "slug": "google-business-profile",
+      "title": "Google Business Profile Optimization",
+      "category": "Search & Marketing",
+      "featured": true,
+      "badge": "Local Maps",
+      "shortDesc": "Strengthen your local presence so nearby customers can find, trust, and contact you effortlessly.",
+      "coverImage": "assets/images/photo-payments.jpg",
+      "heroHeadline": "Dominate Local Search & Google Maps.",
+      "heroSubheadline": "Turn your Google Business Profile into a 24/7 inbound call and direction-request engine with verified local optimization.",
+      "outcomes": [
+        {
+          "metric": "Map Pack",
+          "label": "Targeted top-3 local map visibility"
+        },
+        {
+          "metric": "5-Star",
+          "label": "Structured review generation workflow"
+        },
+        {
+          "metric": "Direct",
+          "label": "Calls, WhatsApp & website clicks from Maps"
+        }
+      ],
+      "deliverables": [
+        {
+          "title": "Complete Profile & Category Engineering",
+          "desc": "Primary/secondary categories, service areas, geo-tagged media, and keyword-rich descriptions."
+        },
+        {
+          "title": "Local Citation & NAP Consistency",
+          "desc": "Consistent Name, Address, and Phone signals across trusted regional and industry directories."
+        },
+        {
+          "title": "Review Velocity & Response Playbook",
+          "desc": "Automated post-service review links and tailored owner responses that boost trust."
+        },
+        {
+          "title": "Weekly Google Updates & Insights",
+          "desc": "Fresh offers, Q&A seeding, and monthly call/direction performance tracking."
+        }
+      ]
+    },
+    {
+      "slug": "google-ads",
+      "title": "Google Ads",
+      "category": "Paid Acquisition",
+      "featured": false,
+      "badge": "High Intent",
+      "shortDesc": "Search and display campaigns focused on qualified clicks and measurable leads.",
+      "coverImage": "assets/images/photo-gads.jpg",
+      "heroHeadline": "Capture High-Intent Buyers the Moment They Search.",
+      "heroSubheadline": "Precision Google Search, Performance Max, and Remarketing campaigns structured to eliminate wasted ad spend and maximize qualified leads.",
+      "outcomes": [
+        {
+          "metric": "4.8x",
+          "label": "Average return on targeted search spend"
+        },
+        {
+          "metric": "Zero",
+          "label": "Wasted clicks via strict negative keywords"
+        },
+        {
+          "metric": "100%",
+          "label": "Conversion-tracked calls & form fills"
+        }
+      ],
+      "deliverables": [
+        {
+          "title": "Single-Intent Campaign Architecture",
+          "desc": "Tightly grouped keywords paired with tailored ad copy and extensions for high Quality Scores."
+        },
+        {
+          "title": "Negative Keyword & Placement Shield",
+          "desc": "Proactive filtering of irrelevant queries so budget flows only to real buyers."
+        },
+        {
+          "title": "Conversion Tracking & CRM Feedback",
+          "desc": "Server-side / GTM conversion tracking tied to actual booked calls and sales."
+        },
+        {
+          "title": "Dedicated Ad Landing Pages",
+          "desc": "Message-matched destination pages engineered to convert paid clicks at higher rates."
+        }
+      ]
+    },
+    {
+      "slug": "meta-ads",
+      "title": "Meta Ads",
+      "category": "Paid Acquisition",
+      "featured": false,
+      "badge": "Demand Gen",
+      "shortDesc": "Facebook and Instagram campaigns that reach the right audience with clear, focused creative.",
+      "coverImage": "assets/images/photo-meta.jpg",
+      "heroHeadline": "Scroll-Stopping Facebook & Instagram Campaigns.",
+      "heroSubheadline": "Strategic creative testing, sharp audience segmentation, and retargeting funnels that turn social attention into booked enquiries.",
+      "outcomes": [
+        {
+          "metric": "+165%",
+          "label": "Lift in qualified social enquiries"
+        },
+        {
+          "metric": "Reels + Feed",
+          "label": "Multi-format high-contrast creatives"
+        },
+        {
+          "metric": "Full Funnel",
+          "label": "Prospecting, retargeting & lookalikes"
+        }
+      ],
+      "deliverables": [
+        {
+          "title": "Ad Creative Direction & Copywriting",
+          "desc": "Static editorial cards, carousels, and short-form video hooks crafted for thumb-stopping clarity."
+        },
+        {
+          "title": "Pixel & Conversions API Setup",
+          "desc": "Accurate event tracking across iOS and desktop for smarter algorithmic delivery."
+        },
+        {
+          "title": "Instant Lead Forms & WhatsApp Clicks",
+          "desc": "Frictionless lead capture straight into WhatsApp or your CRM pipeline."
+        },
+        {
+          "title": "Weekly Creative Refresh & Scaling",
+          "desc": "Iterative A/B testing to beat ad fatigue and scale winning ad sets profitably."
+        }
+      ]
+    },
+    {
+      "slug": "social-media-management",
+      "title": "Social Media Management",
+      "category": "Web & Design",
+      "featured": false,
+      "badge": "Brand Voice",
+      "shortDesc": "Consistent content, scheduling, and community care that keeps your brand active.",
+      "coverImage": "assets/images/photo-social.jpg",
+      "heroHeadline": "A Cohesive Social Presence That Builds Authority.",
+      "heroSubheadline": "From curated Instagram grids to short-form reels and community management, we make your brand look sharp and stay consistent every week.",
+      "outcomes": [
+        {
+          "metric": "30 Days",
+          "label": "Planned monthly content calendar"
+        },
+        {
+          "metric": "Editorial",
+          "label": "Cohesive grid & typography standards"
+        },
+        {
+          "metric": "Consistent",
+          "label": "Publishing, captions & hashtag strategy"
+        }
+      ],
+      "deliverables": [
+        {
+          "title": "Monthly Content Strategy & Calendar",
+          "desc": "Balanced mix of authority posts, case studies, behind-the-scenes, and conversion offers."
+        },
+        {
+          "title": "Bespoke Graphic & Reel Design",
+          "desc": "Premium templates and custom visuals aligned with your brand palette and voice."
+        },
+        {
+          "title": "Copywriting & Scheduling",
+          "desc": "Engaging captions, hook-first storytelling, and peak-time publishing across channels."
+        },
+        {
+          "title": "Monthly Growth & Engagement Report",
+          "desc": "Clear breakdown of reach, profile visits, saves, and inbound DM enquiries."
+        }
+      ]
+    },
+    {
+      "slug": "branding-design",
+      "title": "Branding & Graphic Design",
+      "category": "Web & Design",
+      "featured": false,
+      "badge": "Identity",
+      "shortDesc": "Logos, visual identity, and marketing graphics that look consistent everywhere.",
+      "coverImage": "assets/images/photo-brand.jpg",
+      "heroHeadline": "Distinctive Visual Identities Built to Stand Apart.",
+      "heroSubheadline": "We craft memorable logos, typography pairings, color systems, and marketing collateral that command instant credibility.",
+      "outcomes": [
+        {
+          "metric": "100%",
+          "label": "Scalable vector & print-ready brand kit"
+        },
+        {
+          "metric": "Cohesive",
+          "label": "Unified look across web, social & print"
+        },
+        {
+          "metric": "Brand Book",
+          "label": "Clear rules for effortless team use"
+        }
+      ],
+      "deliverables": [
+        {
+          "title": "Primary Logo, Monogram & Lockups",
+          "desc": "Versatile brand marks engineered for favicons, signage, social avatars, and print."
+        },
+        {
+          "title": "Color & Typography System",
+          "desc": "Curated editorial fonts and solid, timeless color palettes with contrast guidelines."
+        },
+        {
+          "title": "Digital & Print Collateral",
+          "desc": "Pitch decks, business cards, social kits, brochures, and campaign banners."
+        },
+        {
+          "title": "Comprehensive Brand Guidelines",
+          "desc": "A practical manual ensuring every future asset stays effortlessly on-brand."
+        }
+      ]
+    },
+    {
+      "slug": "ai-automation",
+      "title": "AI Chatbots & WhatsApp Automation",
+      "category": "Automation & Systems",
+      "featured": false,
+      "badge": "24/7 Speed",
+      "shortDesc": "Automated replies and lead capture on your website and WhatsApp, around the clock.",
+      "coverImage": "assets/images/photo-ai.jpg",
+      "heroHeadline": "Never Miss a Lead — Even While You Sleep.",
+      "heroSubheadline": "Deploy intelligent website assistants and WhatsApp automation flows that answer questions, qualify prospects, and book calls in seconds.",
+      "outcomes": [
+        {
+          "metric": "< 1 sec",
+          "label": "Instant automated WhatsApp & chat reply"
+        },
+        {
+          "metric": "24/7",
+          "label": "Always-on lead qualification & booking"
+        },
+        {
+          "metric": "3.2x",
+          "label": "Higher contact-to-appointment rate"
+        }
+      ],
+      "deliverables": [
+        {
+          "title": "Custom AI Website Concierge",
+          "desc": "Trained on your services, pricing tiers, and FAQs to guide visitors straight to action."
+        },
+        {
+          "title": "WhatsApp Business Automation",
+          "desc": "Instant greeting sequences, interactive service menus, and automated follow-up reminders."
+        },
+        {
+          "title": "Calendar & CRM Integration",
+          "desc": "Direct syncing of qualified leads to Google Sheets, HubSpot, Notion, or email alerts."
+        },
+        {
+          "title": "Human Handoff Rules",
+          "desc": "Smart escalation to your team whenever a high-value prospect requests personal assistance."
+        }
+      ]
+    },
+    {
+      "slug": "lead-generation",
+      "title": "Lead Generation Systems",
+      "category": "Automation & Systems",
+      "featured": false,
+      "badge": "Pipeline",
+      "shortDesc": "Connected forms, funnels, and follow-ups that turn interest into conversations.",
+      "coverImage": "assets/images/photo-data.jpg",
+      "heroHeadline": "Predictable Systems That Fill Your Sales Calendar.",
+      "heroSubheadline": "We connect traffic sources, interactive qualification forms, lead magnets, and instant follow-up sequences into a reliable pipeline.",
+      "outcomes": [
+        {
+          "metric": "3.4x",
+          "label": "More qualified sales conversations"
+        },
+        {
+          "metric": "Automated",
+          "label": "Instant email & WhatsApp confirmations"
+        },
+        {
+          "metric": "Clear ROI",
+          "label": "End-to-end cost-per-lead visibility"
+        }
+      ],
+      "deliverables": [
+        {
+          "title": "High-Intent Lead Magnets & Audits",
+          "desc": "Free audits, calculators, and interactive multi-step assessments that boost opt-in rates."
+        },
+        {
+          "title": "Multi-Step Qualification Forms",
+          "desc": "Capture budget, timeline, and service fit without overwhelming visitors."
+        },
+        {
+          "title": "Instant Routing & Follow-Up",
+          "desc": "Automated notifications and calendar links sent the moment a prospect submits."
+        },
+        {
+          "title": "Pipeline & Attribution Dashboard",
+          "desc": "Know exactly which channel and keyword produced each closed client."
+        }
+      ]
+    },
+    {
+      "slug": "email-marketing",
+      "title": "Email Marketing & Automation",
+      "category": "Automation & Systems",
+      "featured": false,
+      "badge": "Retention",
+      "shortDesc": "Campaigns and automated sequences that keep customers informed and returning.",
+      "coverImage": "assets/images/photo-gmail.jpg",
+      "heroHeadline": "Turn Subscribers Into Repeat Clients Automatically.",
+      "heroSubheadline": "Cleanly designed newsletters and behavioral lifecycle sequences that nurture leads, recover abandoned carts, and drive repeat revenue.",
+      "outcomes": [
+        {
+          "metric": "42%",
+          "label": "Target open rates with clean segmentation"
+        },
+        {
+          "metric": "24/7",
+          "label": "Automated welcome & nurture flows"
+        },
+        {
+          "metric": "Deliverable",
+          "label": "SPF, DKIM & DMARC domain authentication"
+        }
+      ],
+      "deliverables": [
+        {
+          "title": "Automated Welcome & Nurture Flows",
+          "desc": "Educate new leads with proof, case studies, and clear calls to book."
+        },
+        {
+          "title": "E-Commerce & Re-Engagement Flows",
+          "desc": "Abandoned checkout recovery, post-purchase check-ins, and VIP win-back campaigns."
+        },
+        {
+          "title": "Editorial Newsletter Design",
+          "desc": "Clean, mobile-friendly email templates that mirror your website’s aesthetic."
+        },
+        {
+          "title": "List Hygiene & A/B Subject Testing",
+          "desc": "Consistent deliverability and continuous open/click optimization."
+        }
+      ]
+    },
+    {
+      "slug": "landing-pages",
+      "title": "Landing Pages",
+      "category": "Paid Acquisition",
+      "featured": false,
+      "badge": "Conversion",
+      "shortDesc": "Focused pages built for one offer and one action, ideal for ad campaigns.",
+      "coverImage": "assets/images/photo-code.jpg",
+      "heroHeadline": "Campaign Landing Pages Engineered for Maximum Conversion.",
+      "heroSubheadline": "Never send paid ad clicks to a cluttered homepage. We craft focused, ultra-fast landing pages built around one clear offer and one conversion goal.",
+      "outcomes": [
+        {
+          "metric": "2.9x",
+          "label": "Higher conversion vs generic homepages"
+        },
+        {
+          "metric": "< 1.0s",
+          "label": "Fast first contentful paint for Quality Score"
+        },
+        {
+          "metric": "A/B Ready",
+          "label": "Modular sections for rapid headline tests"
+        }
+      ],
+      "deliverables": [
+        {
+          "title": "Conversion-First Copywriting",
+          "desc": "Benefit-driven headlines, objection-handling FAQs, and clear social proof."
+        },
+        {
+          "title": "Message-Matched Ad Alignment",
+          "desc": "Seamless visual and headline continuity from Google or Meta ad click to page."
+        },
+        {
+          "title": "Distraction-Free Layout",
+          "desc": "Clean navigation, crisp trust badges, and frictionless lead forms."
+        },
+        {
+          "title": "Heatmap & Scroll Analytics",
+          "desc": "Data-backed refinements to push conversion rates higher over time."
+        }
+      ]
+    },
+    {
+      "slug": "website-maintenance",
+      "title": "Website Maintenance & Analytics",
+      "category": "Automation & Systems",
+      "featured": false,
+      "badge": "Care Plan",
+      "shortDesc": "Updates, backups, security checks, and reporting to keep your website healthy.",
+      "coverImage": "assets/images/photo-circuit.jpg",
+      "heroHeadline": "Always Fast, Always Secure, Always Measured.",
+      "heroSubheadline": "Focus on running your business while we handle continuous performance tuning, security monitoring, CMS updates, and clear monthly analytics.",
+      "outcomes": [
+        {
+          "metric": "99.9%",
+          "label": "Continuous uptime & SSL monitoring"
+        },
+        {
+          "metric": "Daily",
+          "label": "Automated off-site versioned backups"
+        },
+        {
+          "metric": "Monthly",
+          "label": "Plain-English traffic & conversion report"
+        }
+      ],
+      "deliverables": [
+        {
+          "title": "Proactive Uptime & Security Monitoring",
+          "desc": "Real-time alerts, SSL checks, broken link scans, and dependency updates."
+        },
+        {
+          "title": "Speed & Core Web Vitals Care",
+          "desc": "Image compression, caching optimization, and clean script audits."
+        },
+        {
+          "title": "On-Demand Content & Asset Support",
+          "desc": "Quick turnarounds whenever you need new landing sections or seasonal banners."
+        },
+        {
+          "title": "GA4 & Search Console Insights",
+          "desc": "Monthly executive summary showing top pages, traffic sources, and leads."
+        }
+      ]
+    }
+  ]
+}

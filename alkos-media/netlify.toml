@@ -1,0 +1,25 @@
+[build]
+  publish = "."
+  command = "echo 'Static site with Decap CMS JSON content hydration ready'"
+
+[[headers]]
+  for = "/content/*.json"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+[[headers]]
+  for = "/assets/fonts/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/assets/images/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
+
+# Old public URL now points to the protected admin area
+[[redirects]]
+  from = "/studio.html"
+  to = "/admin/studio.html"
+  status = 301
+  force = true

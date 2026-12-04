@@ -1,0 +1,47 @@
+{
+  "eyebrow": "OUR WORK · MULTIPLE WEBSITES SHOWCASE",
+  "title": "Real Solutions. Modern Brands.",
+  "subtitle": "Each showcase below highlights multiple bespoke websites crafted across industries — engineered for visual authority, speed, and measurable conversion.",
+  "items": [
+    {
+      "id": "architecture-real-estate",
+      "title": "Architecture & Real Estate",
+      "subtitle": "Villa Solis · Atelier Nord · Maison Vera",
+      "category": "Multi-Site Showcase",
+      "image": "assets/images/portfolio-multi-1.jpg",
+      "summary": "Three bespoke architectural and luxury property websites uniting editorial typography, interactive residence galleries, and private inquiry funnels.",
+      "metrics": "+142% Private Viewing Inquiries",
+      "websitesIncluded": ["Villa Solis Residences", "Atelier Nord Studio", "Maison Vera Interiors"]
+    },
+    {
+      "id": "ecommerce-lifestyle",
+      "title": "E-Commerce & Lifestyle",
+      "subtitle": "Solène Skin · Lumière Atelier · Kettle Roast",
+      "category": "Multi-Site Showcase",
+      "image": "assets/images/portfolio-multi-2.png",
+      "summary": "High-converting direct-to-consumer storefronts featuring streamlined mobile checkout, editorial product storytelling, and automated retention flows.",
+      "metrics": "+184% Mobile Checkout Rate",
+      "websitesIncluded": ["Solène Botanical Skincare", "Lumière Atelier Fashion", "Kettle Roast Subscriptions"]
+    },
+    {
+      "id": "hospitality-wellness",
+      "title": "Hospitality, Dining & Clinics",
+      "subtitle": "Osteria Velluto · Maison Solaire · Aura Clinic",
+      "category": "Multi-Site Showcase",
+      "image": "assets/images/portfolio-multi-3.jpg",
+      "summary": "Seamless table reservations, boutique hotel availability calendars, and private clinic consultation booking experiences.",
+      "metrics": "3.1x Online Bookings",
+      "websitesIncluded": ["Osteria Velluto Dining", "Maison Solaire Resort", "Aura Wellness Clinic"]
+    },
+    {
+      "id": "saas-tech-consulting",
+      "title": "SaaS, Tech & B2B Consulting",
+      "subtitle": "ScaleHub · Performance Hub · Strategic Growth",
+      "category": "Multi-Site Showcase",
+      "image": "assets/images/portfolio-multi-4.jpg",
+      "summary": "Conversion-focused SaaS landing pages, interactive analytics dashboards, and modern B2B consulting websites designed to capture enterprise demos.",
+      "metrics": "4.2% Visitor-to-Demo Rate",
+      "websitesIncluded": ["ScaleHub B2B SaaS", "Performance Hub Analytics", "Strategic Growth Advisory"]
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "eyebrow": "FAQ",
+  "title": "Quick Answers",
+  "items": [
+    {
+      "question": "How long does a website take to build?",
+      "answer": "Most custom business websites launch in 2 to 4 weeks depending on page count, bespoke imagery, and automation integrations. Dedicated campaign landing pages can go live in 5 to 7 business days."
+    },
+    {
+      "question": "Can I edit text and upload new images myself without touching code?",
+      "answer": "Yes. Your site includes a private, password-protected content management area. You can log in from your browser, upload images, edit headlines, add new portfolio websites, or update services with zero coding."
+    },
+    {
+      "question": "Do you offer monthly maintenance?",
+      "answer": "Yes. Our Website Maintenance & Analytics care plans cover uptime monitoring, speed optimization, security updates, content adjustments, and clear monthly performance reports."
+    },
+    {
+      "question": "Can you help with Google Ads and SEO together?",
+      "answer": "Absolutely. Running Google Ads alongside Technical SEO and Google Business Profile optimization lets you capture immediate high-intent clicks while building compounding organic rankings."
+    },
+    {
+      "question": "Do you work with small businesses?",
+      "answer": "Yes. We partner with ambitious small and mid-sized businesses, local service brands, clinics, hospitality venues, and growing startups looking for premium execution."
+    },
+    {
+      "question": "How do I get started?",
+      "answer": "Request your complimentary Website & SEO Audit via our Contact page or message us directly. Within 48 hours we’ll share a clear, actionable growth plan tailored to your goals."
+    }
+  ]
+}

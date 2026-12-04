@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex" />
+  <title>Alkos Media — Content & Image Admin (Netlify + GitHub CMS)</title>
+  <script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
+  <style>
+    body { margin: 0; font-family: system-ui, -apple-system, sans-serif; background: #FAF7F4; }
+    .cms-top-banner {
+      background: #4A1D2B; color: #FAF7F4; padding: 10px 20px; font-size: 13px;
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
+    }
+    .cms-top-banner a { color: #F1D3AE; font-weight: 600; text-decoration: none; }
+    .cms-top-banner a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <div class="cms-top-banner">
+    <span><strong>Alkos Media CMS</strong> — Edit copy, services, portfolio websites & upload images directly to GitHub + Netlify.</span>
+    <span>
+      <a href="studio.html">Open Visual Quick-Editor</a> &nbsp;·&nbsp;
+      <a href="../index.html">← Back to Live Website</a>
+    </span>
+  </div>
+  <!-- Decap CMS (formerly Netlify CMS) -->
+  <script src="https://unpkg.com/decap-cms@^3.0.0/dist/decap-cms.js"></script>
+  <script>
+    if (window.netlifyIdentity) {
+      window.netlifyIdentity.on("init", function(user) {
+        if (!user) {
+          window.netlifyIdentity.on("login", function() {
+            document.location.href = "/admin/";
+          });
+        }
+      });
+    }
+  </script>
+</body>
+</html>

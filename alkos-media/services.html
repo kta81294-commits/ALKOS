@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>All Services — Alkos Media</title>
+  <meta name="description" content="Explore all 13 digital growth services offered by Alkos Media: Website Design, Digital Marketing, SEO, Google Business Profile, Google Ads, Meta Ads, and AI Automation." />
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body data-page="services">
+  <div id="site-header"></div>
+
+  <section class="page-hero">
+    <div class="container page-hero-grid">
+      <div>
+        <span class="eyebrow">FULL-STACK DIGITAL CAPABILITIES</span>
+        <h1 class="serif" style="font-size:clamp(36px,4.4vw,52px);line-height:1.1;margin:12px 0 16px;">Everything You Need to Build, Attract &amp; Convert.</h1>
+        <p style="font-size:16px;color:var(--muted);line-height:1.65;margin-bottom:24px;">
+          Every service below has its own dedicated strategy page detailing deliverables, outcomes, and how it fits into your complete online growth engine.
+        </p>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;">
+          <a href="contact.html" class="btn btn-primary">Request a Free Audit →</a>
+          <a href="services/digital-marketing.html" class="btn btn-outline">Explore Digital Marketing</a>
+        </div>
+      </div>
+      <div class="page-hero-cover">
+        <img src="assets/images/service-digital-marketing.png" alt="Alkos Media Services Overview" />
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div id="srv-filters" class="filter-pills">
+        <button class="filter-pill active" data-cat="All">All 13 Services</button>
+        <button class="filter-pill" data-cat="Web & Design">Web &amp; Design</button>
+        <button class="filter-pill" data-cat="Search & Marketing">Search &amp; Marketing</button>
+        <button class="filter-pill" data-cat="Paid Acquisition">Paid Acquisition</button>
+        <button class="filter-pill" data-cat="Automation & Systems">Automation &amp; Systems</button>
+      </div>
+      <div id="services-catalog-grid" class="grid-3"></div>
+    </div>
+  </section>
+
+  <div id="site-footer"></div>
+
+  <script>window.ALKOS_MANUAL_INIT = true;</script>
+  <script src="assets/js/cms.js"></script>
+  <script>
+    (async function () {
+      const data = await window.AlkosCMS.initShared();
+      const all = data.services.services || [];
+      const m = p => window.AlkosCMS.resolveMedia(p, data.uploads);
+      const grid = document.getElementById('services-catalog-grid');
+
+      function render(list) {
+        grid.innerHTML = list.map(s => `
+          <a href="services/${s.slug}.html" class="service-card">
+            <div class="service-card-media">
+              <img src="${m(s.coverImage)}" alt="${s.title}" />
+              ${s.badge ? `<span class="service-card-badge">${s.badge}</span>` : ''}
+            </div>
+            <div class="service-card-body">
+              <span style="font-size:11px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted);margin-bottom:6px;">${s.category}</span>
+              <h2 class="service-card-title">${s.title}</h2>
+              <p class="service-card-desc">${s.shortDesc}</p>
+              <span class="service-card-link">Open ${s.title} page →</span>
+            </div>
+          </a>
+        `).join('');
+      }
+
+      render(all);
+      document.querySelectorAll('#srv-filters .filter-pill').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('#srv-filters .filter-pill').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          const cat = btn.dataset.cat;
+          render(cat === 'All' ? all : all.filter(s => s.category === cat));
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
+

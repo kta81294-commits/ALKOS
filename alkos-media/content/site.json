@@ -1,0 +1,102 @@
+{
+  "brandName": "Alkos Media",
+  "brandShort": "Alkos",
+  "brandTagline": "Digital Studio & Marketing",
+  "announcement": {
+    "text": "2026 Growth Slots Open: Complimentary Website, SEO & Conversion Audits Available.",
+    "ctaLabel": "Claim Your Free Audit",
+    "ctaUrl": "contact.html"
+  },
+  "hero": {
+    "eyebrow": "STRATEGY · DESIGN · TECHNOLOGY",
+    "title": "Build a Stronger Digital Presence.",
+    "subtitle": "We help businesses grow with premium websites, smart marketing, and automation — designed for real results, not just clicks.",
+    "image": "assets/images/hero-workspace.webp",
+    "imageAlt": "Warm modern executive workspace with analytics dashboard",
+    "primaryCtaLabel": "Get a Free Website & SEO Audit",
+    "primaryCtaUrl": "contact.html",
+    "secondaryCtaLabel": "Explore Our Services",
+    "secondaryCtaUrl": "services.html",
+    "stats": [
+      {
+        "value": "13+",
+        "label": "Full-stack digital growth services"
+      },
+      {
+        "value": "100%",
+        "label": "Custom architecture, zero templates"
+      },
+      {
+        "value": "24/7",
+        "label": "AI & WhatsApp lead capture"
+      },
+      {
+        "value": "End-to-End",
+        "label": "Design, SEO, ads & automation"
+      }
+    ]
+  },
+  "spotlight": {
+    "eyebrow": "INTEGRATED GROWTH ENGINE",
+    "title": "Digital Marketing Built to Scale Globally & Locally",
+    "description": "Unite search visibility, precision Google & Meta ad campaigns, and automated WhatsApp follow-ups under one cohesive strategy — engineered for measurable revenue.",
+    "badge": "FREE WEBSITE & SEO AUDIT INCLUDED",
+    "ctaLabel": "Explore Digital Marketing",
+    "ctaUrl": "services/digital-marketing.html",
+    "image": "assets/images/photo-city.jpg",
+    "imageAlt": "Aerial view of a glowing city at night"
+  },
+  "process": {
+    "eyebrow": "OUR PROCESS",
+    "title": "A Simple, Strategic Process",
+    "description": "We keep things clear, collaborative, and focused on measurable outcomes — from initial discovery to ongoing growth.",
+    "ctaLabel": "Explore our full process →",
+    "ctaUrl": "process.html",
+    "steps": [
+      {
+        "number": "1",
+        "title": "Discover",
+        "description": "Understand the business, audience, goals, and conversion challenges before writing a single line of code."
+      },
+      {
+        "number": "2",
+        "title": "Strategize",
+        "description": "We architect a custom website, search, and paid acquisition plan tailored precisely to your market."
+      },
+      {
+        "number": "3",
+        "title": "Create",
+        "description": "Design, develop, and refine every page, campaign creative, and automation workflow collaboratively."
+      },
+      {
+        "number": "4",
+        "title": "Launch & Grow",
+        "description": "We deploy, track conversions, optimize speed and ads, and continuously compound your long-term results."
+      }
+    ]
+  },
+  "auditBanner": {
+    "eyebrow": "COMPLIMENTARY REVIEW",
+    "title": "Already have a website? Let’s audit it.",
+    "description": "Receive a clear, no-pressure diagnostic of your website speed, on-page SEO, Google Business Profile visibility, and conversion gaps — delivered within 48 hours.",
+    "ctaLabel": "Request Your Free Audit",
+    "ctaUrl": "contact.html",
+    "image": "assets/images/spotlight-audit.png",
+    "imageAlt": "Free website, SEO, and conversion audit overview"
+  },
+  "finalCta": {
+    "eyebrow": "LET'S WORK TOGETHER",
+    "title": "Ready to Grow Your Business?",
+    "subtitle": "Get a free website and SEO audit, and discover how we can help you generate more traffic, qualified leads, and sales."
+  },
+  "contact": {
+    "email": "hello@alkosmedia.com",
+    "phoneDisplay": "+1 (555) 234-8910",
+    "whatsappUrl": "contact.html",
+    "locationLabel": "Global Digital Studio · Serving Local & International Brands",
+    "instagramHandle": "@si_alkos",
+    "instagramUrl": "https://www.instagram.com/si_alkos/?utm_source=ig_web_button_share_sheet",
+    "googleMapsUrl": "https://share.google/aMUjiqrNWz5WRAyjz",
+    "footerAbout": "Alkos Media helps ambitious businesses build premium websites, high-intent marketing campaigns, and 24/7 automation systems designed for measurable growth."
+  }
+}

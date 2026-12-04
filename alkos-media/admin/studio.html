@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Visual Content & Image Studio — Alkos Media CMS</title>
+  <meta name="robots" content="noindex" />
+  <link rel="stylesheet" href="../assets/css/styles.css" />
+  <style>
+    .studio-wrap { max-width: 1180px; margin: 40px auto 80px; padding: 0 24px; }
+    .studio-grid { display: grid; grid-template-columns: 280px 1fr; gap: 28px; align-items: start; }
+    .studio-sidebar {
+      background: #FFFFFF; border: 1px solid var(--border); border-radius: 16px;
+      padding: 20px; position: sticky; top: 96px;
+    }
+    .studio-tab {
+      display: block; width: 100%; text-align: left; padding: 11px 14px; border-radius: 10px;
+      border: none; background: transparent; font: inherit; font-weight: 500; color: var(--ink);
+      cursor: pointer; margin-bottom: 4px;
+    }
+    .studio-tab.active { background: var(--accent); color: #FFFFFF; }
+    .studio-panel {
+      background: #FFFFFF; border: 1px solid var(--border); border-radius: 18px; padding: 30px;
+    }
+    .field-group { margin-bottom: 18px; }
+    .field-group label {
+      display: block; font-size: 12px; font-weight: 600; letter-spacing: 0.08em;
+      text-transform: uppercase; color: var(--muted); margin-bottom: 6px;
+    }
+    .field-group input, .field-group textarea, .field-group select {
+      width: 100%; padding: 11px 14px; border: 1px solid var(--border); border-radius: 10px;
+      font: inherit; font-size: 14px; background: #FAF7F4; color: var(--ink);
+    }
+    .field-group textarea { min-height: 90px; resize: vertical; }
+    .img-uploader {
+      display: flex; align-items: center; gap: 16px; padding: 12px;
+      background: #FAF7F4; border: 1px dashed #C7B9AC; border-radius: 12px;
+    }
+    .img-uploader img { width: 96px; height: 68px; object-fit: cover; border-radius: 8px; border: 1px solid var(--border); }
+    .studio-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--border); }
+    .status-toast {
+      margin-top: 14px; padding: 12px 16px; border-radius: 10px; font-size: 13px; display: none;
+    }
+    .status-toast.ok { display: block; background: #E9F6EF; color: #195938; border: 1px solid #BCE2CD; }
+    .status-toast.err { display: block; background: #FBECEC; color: #7C1E26; border: 1px solid #E9BFC2; }
+    @media (max-width: 860px) { .studio-grid { grid-template-columns: 1fr; } .studio-sidebar { position: static; } }
+  </style>
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main class="studio-wrap">
+    <div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:16px;margin-bottom:28px;">
+      <div>
+        <span class="eyebrow">CONTENT DELIVERY &amp; ADMIN STUDIO</span>
+        <h1 class="serif" style="font-size:clamp(30px,4vw,44px);margin-top:6px;">Manage Website Content &amp; Images</h1>
+        <p style="color:var(--muted);margin-top:6px;max-width:660px;">
+          Update hero copy, upload new service or portfolio images, or push directly to GitHub so Netlify rebuilds automatically — zero code editing required.
+        </p>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;">
+        <a href="./" class="btn btn-primary">Open Decap CMS</a>
+        <a href="../index.html" class="btn btn-outline">Preview Live Site</a>
+      </div>
+    </div>
+
+    <div class="studio-grid">
+      <aside class="studio-sidebar">
+        <div style="font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:var(--muted);font-weight:700;margin-bottom:10px;">Sections</div>
+        <button class="studio-tab active" data-pane="pane-hero">Hero &amp; Announcement</button>
+        <button class="studio-tab" data-pane="pane-services">Services &amp; Covers</button>
+        <button class="studio-tab" data-pane="pane-portfolio">Portfolio Showcases</button>
+        <button class="studio-tab" data-pane="pane-contact">Links, Maps &amp; Social</button>
+        <button class="studio-tab" data-pane="pane-github">GitHub Auto-Publish</button>
+
+        <div style="margin-top:18px;padding-top:16px;border-top:1px solid var(--border);font-size:12px;color:var(--muted);line-height:1.5;">
+          <strong>How this works:</strong><br>
+          1. Save locally to preview changes immediately in your browser.<br>
+          2. Or connect your GitHub repo once under <em>GitHub Auto-Publish</em> to commit text &amp; uploaded images straight to Netlify.
+        </div>
+      </aside>
+
+      <section class="studio-panel">
+        <!-- Pane: Hero -->
+        <div id="pane-hero" class="studio-pane">
+          <h2 class="serif" style="font-size:26px;margin-bottom:18px;">Hero &amp; Announcement</h2>
+          <div class="field-group">
+            <label>Top Announcement Bar Text</label>
+            <input type="text" id="f-ann-text" />
+          </div>
+          <div class="field-group">
+            <label>Hero Eyebrow</label>
+            <input type="text" id="f-hero-eyebrow" />
+          </div>
+          <div class="field-group">
+            <label>Hero Headline</label>
+            <input type="text" id="f-hero-title" />
+          </div>
+          <div class="field-group">
+            <label>Hero Subtitle</label>
+            <textarea id="f-hero-sub"></textarea>
+          </div>
+          <div class="field-group">
+            <label>Hero Background Image (Upload new or keep existing)</label>
+            <div class="img-uploader">
+              <img id="prev-hero-img" src="../assets/images/hero-workspace.webp" alt="Hero preview" />
+              <div style="flex:1;">
+                <input type="text" id="f-hero-img" style="margin-bottom:8px;" />
+                <input type="file" accept="image/*" id="upload-hero-img" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Pane: Services -->
+        <div id="pane-services" class="studio-pane" style="display:none;">
+          <h2 class="serif" style="font-size:26px;margin-bottom:18px;">Services &amp; Cover Images</h2>
+          <div class="field-group">
+            <label>Select Service to Edit</label>
+            <select id="sel-service"></select>
+          </div>
+          <div class="field-group">
+            <label>Service Title</label>
+            <input type="text" id="f-srv-title" />
+          </div>
+          <div class="field-group">
+            <label>Short Card Description</label>
+            <textarea id="f-srv-desc"></textarea>
+          </div>
+          <div class="field-group">
+            <label>Service Page Headline</label>
+            <input type="text" id="f-srv-headline" />
+          </div>
+          <div class="field-group">
+            <label>Cover Image (Upload new or specify path)</label>
+            <div class="img-uploader">
+              <img id="prev-srv-img" src="../assets/images/service-web-design.jpg" alt="Service cover preview" />
+              <div style="flex:1;">
+                <input type="text" id="f-srv-img" style="margin-bottom:8px;" />
+                <input type="file" accept="image/*" id="upload-srv-img" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Pane: Portfolio -->
+        <div id="pane-portfolio" class="studio-pane" style="display:none;">
+          <h2 class="serif" style="font-size:26px;margin-bottom:18px;">Multiple Websites Portfolio Showcases</h2>
+          <div class="field-group">
+            <label>Select Showcase Card</label>
+            <select id="sel-port"></select>
+          </div>
+          <div class="field-group">
+            <label>Showcase Title</label>
+            <input type="text" id="f-port-title" />
+          </div>
+          <div class="field-group">
+            <label>Websites Featured (Subtitle)</label>
+            <input type="text" id="f-port-sub" />
+          </div>
+          <div class="field-group">
+            <label>Outcome Metric</label>
+            <input type="text" id="f-port-metric" />
+          </div>
+          <div class="field-group">
+            <label>Portrait Showcase Image</label>
+            <div class="img-uploader">
+              <img id="prev-port-img" src="../assets/images/portfolio-multi-1.jpg" alt="Portfolio preview" />
+              <div style="flex:1;">
+                <input type="text" id="f-port-img" style="margin-bottom:8px;" />
+                <input type="file" accept="image/*" id="upload-port-img" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Pane: Contact -->
+        <div id="pane-contact" class="studio-pane" style="display:none;">
+          <h2 class="serif" style="font-size:26px;margin-bottom:18px;">Contact, Instagram &amp; Google Maps</h2>
+          <div class="field-group">
+            <label>Business Email</label>
+            <input type="email" id="f-c-email" />
+          </div>
+          <div class="field-group">
+            <label>Phone / WhatsApp Display</label>
+            <input type="text" id="f-c-phone" />
+          </div>
+          <div class="field-group">
+            <label>Instagram URL</label>
+            <input type="url" id="f-c-ig" />
+          </div>
+          <div class="field-group">
+            <label>Google Maps Link</label>
+            <input type="url" id="f-c-maps" />
+          </div>
+        </div>
+
+        <!-- Pane: GitHub -->
+        <div id="pane-github" class="studio-pane" style="display:none;">
+          <h2 class="serif" style="font-size:26px;margin-bottom:10px;">Direct GitHub + Netlify Sync</h2>
+          <p style="color:var(--muted);font-size:14px;margin-bottom:18px;line-height:1.55;">
+            When deployed on Netlify connected to GitHub, you can either use <a href="./" style="color:var(--accent);font-weight:600;">Netlify Decap CMS (/admin/)</a> or enter your GitHub repository &amp; Personal Access Token below to commit JSON &amp; uploaded images directly from this page.
+          </p>
+          <div class="field-group">
+            <label>GitHub Owner / Repo (e.g. username/alkos-media)</label>
+            <input type="text" id="gh-repo" placeholder="your-username/alkos-media" />
+          </div>
+          <div class="field-group">
+            <label>Branch</label>
+            <input type="text" id="gh-branch" value="main" />
+          </div>
+          <div class="field-group">
+            <label>GitHub Personal Access Token (stored only in your browser)</label>
+            <input type="password" id="gh-token" placeholder="github_pat_..." />
+          </div>
+        </div>
+
+        <div class="studio-actions">
+          <button class="btn btn-primary" id="btn-save-local">Save &amp; Preview Live</button>
+          <button class="btn btn-dark" id="btn-publish-gh">Publish Changes &amp; Images to GitHub</button>
+          <button class="btn btn-outline" id="btn-download-json">Download Updated JSON Files</button>
+          <button class="btn btn-outline" id="btn-reset-local">Reset Local Draft</button>
+        </div>
+        <div id="studio-toast" class="status-toast"></div>
+      </section>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script>window.ALKOS_ROOT = "../";</script>
+  <script src="../assets/js/cms.js"></script>
+  <script>
+    (async function() {
+      const rootPath = p => (!p || /^(https?:|data:|\/)/.test(p)) ? p : '../' + p;
+      const data = await window.AlkosCMS.loadAll();
+      let site = structuredClone(data.site);
+      let services = structuredClone(data.services);
+      let portfolio = structuredClone(data.portfolio);
+      const pendingUploads = {}; // path -> base64 string (without data prefix)
+
+      // Tab switching
+      document.querySelectorAll('.studio-tab').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.studio-tab').forEach(b => b.classList.remove('active'));
+          document.querySelectorAll('.studio-pane').forEach(p => p.style.display = 'none');
+          btn.classList.add('active');
+          document.getElementById(btn.dataset.pane).style.display = 'block';
+        });
+      });
+
+      const toast = document.getElementById('studio-toast');
+      function showToast(msg, ok = true) {
+        toast.textContent = msg;
+        toast.className = 'status-toast ' + (ok ? 'ok' : 'err');
+      }
+
+      // Populate Hero & Contact
+      function hydrateFields() {
+        document.getElementById('f-ann-text').value = site.announcement.text;
+        document.getElementById('f-hero-eyebrow').value = site.hero.eyebrow;
+        document.getElementById('f-hero-title').value = site.hero.title;
+        document.getElementById('f-hero-sub').value = site.hero.subtitle;
+        document.getElementById('f-hero-img').value = site.hero.image;
+        document.getElementById('prev-hero-img').src = rootPath(site.hero.image);
+
+        document.getElementById('f-c-email').value = site.contact.email;
+        document.getElementById('f-c-phone').value = site.contact.phoneDisplay;
+        document.getElementById('f-c-ig').value = site.contact.instagramUrl;
+        document.getElementById('f-c-maps').value = site.contact.googleMapsUrl;
+
+        const selSrv = document.getElementById('sel-service');
+        selSrv.innerHTML = services.services.map((s, i) => `<option value="${i}">${s.title}</option>`).join('');
+        loadServiceFields(0);
+
+        const selPort = document.getElementById('sel-port');
+        selPort.innerHTML = portfolio.items.map((p, i) => `<option value="${i}">${p.title}</option>`).join('');
+        loadPortFields(0);
+      }
+
+      function loadServiceFields(idx) {
+        const s = services.services[idx];
+        document.getElementById('f-srv-title').value = s.title;
+        document.getElementById('f-srv-desc').value = s.shortDesc;
+        document.getElementById('f-srv-headline').value = s.heroHeadline;
+        document.getElementById('f-srv-img').value = s.coverImage;
+        document.getElementById('prev-srv-img').src = rootPath(s.coverImage);
+      }
+
+      function loadPortFields(idx) {
+        const p = portfolio.items[idx];
+        document.getElementById('f-port-title').value = p.title;
+        document.getElementById('f-port-sub').value = p.subtitle;
+        document.getElementById('f-port-metric').value = p.metrics;
+        document.getElementById('f-port-img').value = p.image;
+        document.getElementById('prev-port-img').src = rootPath(p.image);
+      }
+
+      document.getElementById('sel-service').addEventListener('change', e => loadServiceFields(+e.target.value));
+      document.getElementById('sel-port').addEventListener('change', e => loadPortFields(+e.target.value));
+
+      function bindUpload(inputId, pathInputId, previewId, onPath) {
+        document.getElementById(inputId).addEventListener('change', e => {
+          const file = e.target.files[0];
+          if (!file) return;
+          const safeName = Date.now() + '-' + file.name.replace(/[^a-zA-Z0-9._-]/g, '-');
+          const relPath = 'assets/uploads/' + safeName;
+          const reader = new FileReader();
+          reader.onload = () => {
+            const dataUrl = reader.result;
+            const b64 = dataUrl.split(',')[1];
+            pendingUploads[relPath] = b64;
+            document.getElementById(pathInputId).value = relPath;
+            document.getElementById(previewId).src = dataUrl;
+            onPath(relPath, dataUrl);
+            showToast('Image staged: ' + relPath + '. Click "Save & Preview Live" or "Publish to GitHub".');
+          };
+          reader.readAsDataURL(file);
+        });
+      }
+
+      bindUpload('upload-hero-img', 'f-hero-img', 'prev-hero-img', (p) => { site.hero.image = p; });
+      bindUpload('upload-srv-img', 'f-srv-img', 'prev-srv-img', (p) => {
+        const i = +document.getElementById('sel-service').value;
+        services.services[i].coverImage = p;
+      });
+      bindUpload('upload-port-img', 'f-port-img', 'prev-port-img', (p) => {
+        const i = +document.getElementById('sel-port').value;
+        portfolio.items[i].image = p;
+      });
+
+      function collectEdits() {
+        site.announcement.text = document.getElementById('f-ann-text').value;
+        site.hero.eyebrow = document.getElementById('f-hero-eyebrow').value;
+        site.hero.title = document.getElementById('f-hero-title').value;
+        site.hero.subtitle = document.getElementById('f-hero-sub').value;
+        site.hero.image = document.getElementById('f-hero-img').value;
+        site.contact.email = document.getElementById('f-c-email').value;
+        site.contact.phoneDisplay = document.getElementById('f-c-phone').value;
+        site.contact.instagramUrl = document.getElementById('f-c-ig').value;
+        site.contact.googleMapsUrl = document.getElementById('f-c-maps').value;
+
+        const si = +document.getElementById('sel-service').value;
+        services.services[si].title = document.getElementById('f-srv-title').value;
+        services.services[si].shortDesc = document.getElementById('f-srv-desc').value;
+        services.services[si].heroHeadline = document.getElementById('f-srv-headline').value;
+        services.services[si].coverImage = document.getElementById('f-srv-img').value;
+
+        const pi = +document.getElementById('sel-port').value;
+        portfolio.items[pi].title = document.getElementById('f-port-title').value;
+        portfolio.items[pi].subtitle = document.getElementById('f-port-sub').value;
+        portfolio.items[pi].metrics = document.getElementById('f-port-metric').value;
+        portfolio.items[pi].image = document.getElementById('f-port-img').value;
+      }
+
+      document.getElementById('btn-save-local').addEventListener('click', () => {
+        collectEdits();
+        localStorage.setItem('alkos_cms_override', JSON.stringify({ site, services, portfolio, uploads: pendingUploads }));
+        showToast('Saved locally! Open index.html or any service page in this browser to see your live updates.');
+      });
+
+      document.getElementById('btn-reset-local').addEventListener('click', () => {
+        localStorage.removeItem('alkos_cms_override');
+        location.reload();
+      });
+
+      document.getElementById('btn-download-json').addEventListener('click', () => {
+        collectEdits();
+        const files = { 'site.json': site, 'services.json': services, 'portfolio.json': portfolio };
+        Object.entries(files).forEach(([name, obj]) => {
+          const blob = new Blob([JSON.stringify(obj, null, 2)], { type: 'application/json' });
+          const a = document.createElement('a');
+          a.href = URL.createObjectURL(blob);
+          a.download = name;
+          a.click();
+        });
+        showToast('Downloaded site.json, services.json, and portfolio.json.');
+      });
+
+      async function ghPutFile(repo, branch, token, filePath, base64Content, message) {
+        const api = `https://api.github.com/repos/${repo}/contents/${filePath}`;
+        let sha;
+        const getRes = await fetch(api + `?ref=${encodeURIComponent(branch)}`, {
+          headers: { Authorization: `Bearer ${token}`, Accept: 'application/vnd.github+json' }
+        });
+        if (getRes.ok) {
+          const existing = await getRes.json();
+          sha = existing.sha;
+        }
+        const putRes = await fetch(api, {
+          method: 'PUT',
+          headers: {
+            Authorization: `Bearer ${token}`,
+            Accept: 'application/vnd.github+json',
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({ message, content: base64Content, branch, ...(sha ? { sha } : {}) })
+        });
+        if (!putRes.ok) throw new Error(await putRes.text());
+      }
+
+      document.getElementById('btn-publish-gh').addEventListener('click', async () => {
+        collectEdits();
+        const repo = document.getElementById('gh-repo').value.trim();
+        const branch = document.getElementById('gh-branch').value.trim() || 'main';
+        const token = document.getElementById('gh-token').value.trim();
+        if (!repo || !token) {
+          showToast('Please configure your GitHub Repo and Token in the "GitHub Auto-Publish" tab first.', false);
+          return;
+        }
+        try {
+          showToast('Publishing changes & uploaded images to GitHub...');
+          for (const [path, b64] of Object.entries(pendingUploads)) {
+            await ghPutFile(repo, branch, token, path, b64, `CMS image upload: ${path}`);
+          }
+          const toB64 = obj => btoa(unescape(encodeURIComponent(JSON.stringify(obj, null, 2))));
+          await ghPutFile(repo, branch, token, 'content/site.json', toB64(site), 'CMS update: site.json');
+          await ghPutFile(repo, branch, token, 'content/services.json', toB64(services), 'CMS update: services.json');
+          await ghPutFile(repo, branch, token, 'content/portfolio.json', toB64(portfolio), 'CMS update: portfolio.json');
+          showToast('Published to GitHub! Netlify will rebuild your live website automatically.');
+        } catch (err) {
+          showToast('GitHub sync failed: ' + err.message, false);
+        }
+      });
+
+      hydrateFields();
+    })();
+  </script>
+</body>
+</html>
+
